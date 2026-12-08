@@ -1,0 +1,24 @@
+{
+  "name": "egi-influencer-content",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://EGI-AI@github.com/EGI-AI/egi-influencer-content.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/EGI-AI/egi-influencer-content/issues"
+  },
+  "homepage": "https://github.com/EGI-AI/egi-influencer-content#readme",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
