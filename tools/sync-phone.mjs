@@ -6,6 +6,7 @@
  * 폴더 규칙: ROOTS 의 촬영 폴더 \ 품번 \ 컬러 \ 사진.jpg
  *   사진이 바로 들어 있는 폴더 하나 = 카드 하나. 경로에서 품번(첫 품번 모양 폴더)과 컬러(그 아래 폴더)를 읽는다.
  *   jpg · jpeg · png · webp 만(psb 등은 건너뜀). 이름 숫자 순. 긴 변 640px webp.
+ *   이름이 숫자뿐인 파일(00 · 001 · 01 · 1 ...)은 맨 뒤로 보낸다(2026-12-09 사용자 지시). 보정 · 합성본이라 촬영 원본 뒤에 둔다.
  *
  * 쓰는 법 (이 저장소 맨 위에서):
  *   node tools/sync-phone.mjs            동기화 + commit + push
@@ -59,10 +60,16 @@ async function scan(dir, rel, out) {
     }
   }
   if (files.length) {
-    files.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+    files.sort(byName);
     out.push({ rel, files });
   }
 }
+
+// 이름이 숫자뿐인 파일(001.png, 01.jpg, 1.JPG)은 맨 뒤. 나머지는 이름 숫자 순.
+// 썸네일 만들기(thumb-size.html)의 핸드폰 이미지 원본 순서도 같은 규칙이다(바꾸면 거기도 같이).
+const numOnly = (n) => /^\d+\.[a-z0-9]+$/i.test(n);
+const byName = (a, b) => (numOnly(a.name) - numOnly(b.name)) || a.name.localeCompare(b.name, 'en', { numeric: true });
+const ORDER_V = 'order2';   // 순서 규칙을 바꾸면 올린다 -> 모든 폴더를 다시 만든다(사진 번호가 바뀌므로)
 
 const CODE_RE = /^([A-Z]{2,4}\d[A-Z0-9]{4,12})/;
 function parse(rel, files) {
@@ -78,7 +85,7 @@ function parse(rel, files) {
   return { shoot, code, color, date: new Date(t + 9 * 3600e3).toISOString().slice(0, 10) };
 }
 const idOf = (rel) => createHash('sha1').update('phone:' + rel).digest('hex').slice(0, 12);
-const sigOf = (files) => createHash('sha1').update(files.map((f) => `${f.name}|${f.size}|${f.mtime}`).join('\n')).digest('hex').slice(0, 16);
+const sigOf = (files) => createHash('sha1').update(ORDER_V + '\n' + files.map((f) => `${f.name}|${f.size}|${f.mtime}`).join('\n')).digest('hex').slice(0, 16);
 
 async function convert(post) {
   const dir = join(OUT, 'img', post.id);
