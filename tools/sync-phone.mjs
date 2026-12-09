@@ -137,7 +137,9 @@ for (const f of found) if (state.posts[f.rel]) state.posts[f.rel].meta = parse(f
 
 const posts = Object.entries(state.posts)
   .filter(([, s]) => s.files.length)
-  .map(([rel, s]) => ({ id: s.id, n: s.files.length, folder: rel, files: s.files, ...s.meta }))
+  // v = 그 폴더 사진의 판(sig). 화면이 사진 주소 뒤에 ?v= 로 붙인다. 순서 · 파일이 바뀌면 001.webp 같은 같은 주소에
+  // 다른 사진이 들어가는데, GitHub Pages 가 10분 캐시라 예전 사진이 보였다(2026-12-09 "왜 아직도 있음 001").
+  .map(([rel, s]) => ({ id: s.id, v: s.sig, n: s.files.length, folder: rel, files: s.files, ...s.meta }))
   .sort((a, b) => a.shoot.localeCompare(b.shoot) || a.code.localeCompare(b.code) || a.color.localeCompare(b.color));
 await writeFile(INDEX, JSON.stringify({
   note: 'NAS 커머스팀/촬영/내부촬영 폴더에서 만든 목록. tools/sync-phone.mjs 가 다시 쓴다.',
