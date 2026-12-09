@@ -66,6 +66,8 @@ async function scan(dir, rel, out) {
   for (const e of entries) {
     if (e.name.startsWith('.') || e.name === 'Thumbs.db' || e.name.startsWith('@')) continue;
     const full = join(dir, e.name);
+    // 'xxx_files' 는 웹페이지를 통째 저장할 때 생기는 부속 폴더(광고·아이콘 그림). 게시물이 아니다.
+    if (e.isDirectory() && /_files$/i.test(e.name)) continue;
     if (e.isDirectory()) await scan(full, rel ? `${rel}/${e.name}` : e.name, out);
     else if (e.isFile() && IMG_EXT.has(extname(e.name).toLowerCase())) {
       const s = await stat(full);
