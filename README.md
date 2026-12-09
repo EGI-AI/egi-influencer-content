@@ -37,3 +37,13 @@ node tools/sync-nas.mjs              # 동기화 + push
 
 사람이 화면에서 고친 것(썸네일 픽, 품번 고침, 메모, 숨김)은 이 저장소가 아니라
 EGI 대시보드 저장소의 data 브랜치 `data/shared/gi-content-edits.json` 에 있다.
+
+## 핸드폰 이미지 (phone/, 2026-12-09)
+
+EGI 대시보드 **핸드폰 이미지** 탭(phone-images.html)이 읽는다.
+
+- 원본: NAS `\192.168.10.33\커머스팀\촬영\내부촬영` 아래 촬영 폴더(`tools/sync-phone.mjs` 의 `ROOTS`). 지금은 `27SS_우먼1차_리코` 하나.
+- 폴더 규칙: `촬영 폴더\품번\컬러\사진`. 사진이 바로 든 폴더 하나 = 카드 하나. psb 는 건너뛴다.
+- 결과: `phone/index.json`, `phone/img/{id}/{nnn}.webp` (긴 변 640px). 콘텐츠의 `img/` · `index.json` 은 건드리지 않는다.
+- 매일 `run-sync.cmd` 가 콘텐츠 다음에 같이 돈다. 새 촬영 폴더는 `ROOTS` 에 이름만 더한다.
+- 손으로: `node tools/sync-phone.mjs` (또는 `--dry`, `--no-git`)
