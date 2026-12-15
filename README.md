@@ -48,3 +48,15 @@ EGI 대시보드 **핸드폰 이미지** 탭(phone-images.html)이 읽는다.
 - 결과: `phone/index.json`, `phone/img/{id}/{nnn}.webp` (긴 변 640px). 콘텐츠의 `img/` · `index.json` 은 건드리지 않는다.
 - 매일 `run-sync.cmd` 가 콘텐츠 다음에 같이 돈다. 새 촬영 폴더는 `ROOTS` 에 이름만 더한다.
 - 손으로: `node tools/sync-phone.mjs` (또는 `--dry`, `--no-git`)
+
+## 인플루언서컷 · 브랜더진 (cuts/, 2026-12-15)
+
+EGI 대시보드 **시딩 썸네일** 탭(gi-content.html)이 구분 "브랜더진" 으로 따로 보여 준다.
+
+- 원본: NAS `\\192.168.10.33\커머스팀\인플루언서컷\26FW\상품명_품번\계정_01.jpg` (`tools/sync-cuts.mjs` 의 `ROOTS`).
+  브랜더진 셀프 캠페인(브랜드 778) "콘텐츠" 사진을 원본 jpg(1080x1440) 로 받아 둔 곳.
+- 카드 하나 = 한 상품 폴더 안의 한 계정(= 인스타 게시물 하나). 같은 계정이 다른 상품이면 카드가 따로 생긴다.
+- 계정 · 날짜 · 게시물 주소는 `cuts/brandazine.json` 에서 붙인다. 공개 저장소라 크리에이터 실명은 넣지 않는다.
+- 결과: `cuts/index.json`, `cuts/img/{id}/{nnn}.webp` (긴 변 640px).
+- 매일 `run-sync.cmd` 가 핸드폰 이미지 다음에 같이 돈다. 사람이 NAS 폴더에서 사진을 지우면 다음 날 화면에서도 빠진다.
+- 손으로: `node tools/sync-cuts.mjs` (또는 `--dry`, `--no-git`)
