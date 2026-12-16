@@ -48,6 +48,9 @@ EGI 대시보드 **핸드폰 이미지** 탭(phone-images.html)이 읽는다.
 - 결과: `phone/index.json`, `phone/img/{id}/{nnn}.webp` (긴 변 640px). 콘텐츠의 `img/` · `index.json` 은 건드리지 않는다.
 - 매일 `run-sync.cmd` 가 콘텐츠 다음에 같이 돈다. 새 촬영 폴더는 `ROOTS` 에 이름만 더한다.
 - 손으로: `node tools/sync-phone.mjs` (또는 `--dry`, `--no-git`)
+- **AI 썸네일 (2026-12-16)**: NAS `\\192.168.10.33\커머스팀\촬영\AI썸네일` 도 같이 읽는다(`AI_ROOTS`). 파일 이름이 품번(+컬러)이라
+  (`GF4LCT502KH.jpg`, `GF4LJP513_1.jpg`) 한 폴더 안에서 품번이 같은 파일끼리 카드 하나. 그 카드에는 `ai: true`, `nas`(촬영 폴더)가 붙는다.
+  대시보드 탭 이름도 이때 "핸드폰 AI" 로 바뀌었고, AI 카드는 파란 테두리 + "AI" 표시로 따로 보인다.
 
 ## 인플루언서컷 · 브랜더진 (cuts/, 2026-12-15)
 
