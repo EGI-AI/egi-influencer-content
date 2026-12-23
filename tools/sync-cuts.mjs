@@ -121,7 +121,8 @@ for (const r of ROOTS) {
   }
 }
 const srcList = existsSync(SOURCE) ? JSON.parse(await readFile(SOURCE, 'utf8')).items || [] : [];
-const src = new Map(srcList.map((s) => [`${s.folder}|${s.account}`, s]));
+// 같은 계정이 같은 상품으로 또 올리면 파일을 계정_2_01.jpg 로 넣고 prefix: '계정_2' 를 적는다(2026-12-23). 카드가 따로 생긴다.
+const src = new Map(srcList.map((s) => [`${s.folder}|${s.prefix || s.account}`, s]));
 
 await mkdir(OUT, { recursive: true });
 const state = existsSync(STATE) ? JSON.parse(await readFile(STATE, 'utf8')) : { posts: {} };
